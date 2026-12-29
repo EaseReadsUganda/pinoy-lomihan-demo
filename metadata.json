@@ -1,0 +1,6 @@
+{
+  "name": "Pinoy Lomihan Restaurant & Bakery | Sharjah",
+  "description": "Pinoy Lomihan Restaurant & Bakery LLC — Panlasang Pinoy at Pangmasang Presyo. Filipino restaurant & bakery at Shop 3 & 4, Al Majaz 2, Sharjah, UAE and Fujairah branch. Open daily 7AM–2AM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

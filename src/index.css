@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-cream: #F6F3EC;
+  --color-cream-soft: #F9F6F0;
+  --color-ink: #0E0E0E;
+  --color-charcoal: #222222;
+  --color-crimson: #B80F12;
+  --color-crimson-hover: #990B0E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F6F3EC;
+    color: #0E0E0E;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Condensed high-contrast editorial serif styling */
+.font-editorial {
+  font-family: "Playfair", Georgia, serif;
+  font-variation-settings: "wdth" 87.5, "opsz" 96;
+  font-stretch: 87.5%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.font-script-accent {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  text-transform: none;
+  line-height: 0.72;
+  display: inline-block;
+}
+
+/* Subtle organic cream backdrop texture for the Hero canvas */
+.hero-cream-canvas {
+  background-color: #F3EFE7;
+  background-image:
+    radial-gradient(ellipse 68% 54% at 18% 22%, rgba(255, 255, 255, 0.72) 0%, transparent 65%),
+    radial-gradient(ellipse 58% 48% at 84% 28%, rgba(255, 255, 255, 0.62) 0%, transparent 62%),
+    radial-gradient(ellipse 74% 52% at 50% 88%, rgba(227, 218, 203, 0.42) 0%, transparent 68%),
+    radial-gradient(circle at 12% 72%, rgba(214, 204, 188, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 88% 76%, rgba(214, 204, 188, 0.25) 0%, transparent 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
