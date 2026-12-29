@@ -120,6 +120,12 @@ export const HeroAndCraftSections: React.FC<HeroAndCraftSectionsProps> = ({
                 src={SITE_IMAGES.heroLomi}
                 alt="Steaming ceramic bowl of Filipino Lomi topped with crispy chicharon, sliced egg, scallions, and calamansi"
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (img.dataset.fallbackApplied === '1') return;
+                  img.dataset.fallbackApplied = '1';
+                  img.src = SITE_IMAGES.fallbackDish;
+                }}
                 className="w-full h-auto object-contain drop-shadow-[0_26px_32px_rgba(38,20,8,0.24)] transition-transform duration-500 ease-out hover:scale-[1.015]"
               />
             </div>

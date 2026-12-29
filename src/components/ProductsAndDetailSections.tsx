@@ -24,6 +24,17 @@ const DishTile: React.FC<DishTileProps> = ({
         src={dish.image}
         alt={dish.alt}
         referrerPolicy="no-referrer"
+        onError={(e) => {
+          const img = e.currentTarget;
+          if (img.dataset.fallbackApplied === '1') {
+            if (img.dataset.fallbackApplied2 === '1') return;
+            img.dataset.fallbackApplied2 = '1';
+            img.src = SITE_IMAGES.fallbackDish;
+            return;
+          }
+          img.dataset.fallbackApplied = '1';
+          img.src = dish.fallbackImage;
+        }}
         className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.045]"
       />
       {/* Signature Top-Right Crimson Arrow CTA */}
@@ -225,6 +236,12 @@ export const ProductsAndDetailSections: React.FC = () => {
             src={SITE_IMAGES.boodleFeast}
             alt="Traditional Filipino Boodle Feast served on banana leaves with rice, grilled chicken inasal, lumpia, pancit, grilled seafood, and calamansi"
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.dataset.fallbackApplied === '1') return;
+              img.dataset.fallbackApplied = '1';
+              img.src = SITE_IMAGES.diningSpread;
+            }}
             className="h-full w-full object-cover object-center lg:absolute lg:inset-0"
           />
         </div>

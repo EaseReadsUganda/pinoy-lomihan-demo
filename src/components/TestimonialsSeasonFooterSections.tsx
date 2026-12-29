@@ -66,6 +66,12 @@ export const TestimonialsSeasonFooterSections: React.FC = () => {
                       src={SITE_IMAGES.diningSpread}
                       alt="Filipino restaurant table spread with grilled chicken inasal, palabok, steamed rice, and calamansi"
                       referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied === '1') return;
+                        img.dataset.fallbackApplied = '1';
+                        img.src = SITE_IMAGES.fallbackDish;
+                      }}
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -95,6 +101,12 @@ export const TestimonialsSeasonFooterSections: React.FC = () => {
                       src={SITE_IMAGES.diningHaloHalo}
                       alt="Tall glass of Filipino Halo-Halo dessert topped with ube ice cream and leche flan"
                       referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied === '1') return;
+                        img.dataset.fallbackApplied = '1';
+                        img.src = SITE_IMAGES.fallbackDish;
+                      }}
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -139,6 +151,12 @@ export const TestimonialsSeasonFooterSections: React.FC = () => {
                     src={SITE_IMAGES.diningLomi}
                     alt="Spoon lifting steaming thick Filipino Lomi noodles topped with crispy chicharon and egg"
                     referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (img.dataset.fallbackApplied === '1') return;
+                      img.dataset.fallbackApplied = '1';
+                      img.src = SITE_IMAGES.fallbackDish;
+                    }}
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
@@ -252,6 +270,12 @@ export const TestimonialsSeasonFooterSections: React.FC = () => {
                   src={SITE_IMAGES.partyTrays}
                   alt="Freshly baked Filipino pandesal rolls, ensaymada, and savory party trays in warm sunlight"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.dataset.fallbackApplied === '1') return;
+                    img.dataset.fallbackApplied = '1';
+                    img.src = SITE_IMAGES.fallbackDish;
+                  }}
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
               </div>
@@ -355,6 +379,12 @@ export const TestimonialsSeasonFooterSections: React.FC = () => {
             src={SITE_IMAGES.bakeryOven}
             alt="Baker wearing heat-resistant gloves pulling a tray of freshly baked golden Filipino pandesal rolls from a glowing deck oven"
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.dataset.fallbackApplied === '1') return;
+              img.dataset.fallbackApplied = '1';
+              img.src = SITE_IMAGES.partyTrays;
+            }}
             className="h-[280px] sm:h-[420px] lg:h-[580px] w-full object-cover object-center"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
